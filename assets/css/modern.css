@@ -1,0 +1,563 @@
+:root {
+    /* Brand Colors */
+    --brand-primary: #4318FF;
+    --brand-secondary: #6AD2FF;
+    --brand-gradient: linear-gradient(180deg, #868CFF 0%, #4318FF 100%);
+
+    /* Layout Colors */
+    --bg-main: #edf2f9;
+    /* Premium Dashboard Background */
+    --bg-card: #FFFFFF;
+
+    /* Text Colors */
+    --text-primary: #1b254b;
+    /* Deeper navy for better contrast */
+    --text-secondary: #8f9bba;
+    --text-sidebar: #FFFFFF;
+    --text-sidebar-muted: rgba(255, 255, 255, 0.7);
+
+    /* Dimensions */
+    --sidebar-width: 290px;
+    --border-radius: 20px;
+    --shadow-card: 0px 18px 40px rgba(112, 144, 176, 0.12);
+
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+[data-theme="dark"] {
+    --bg-main: #0B1437;
+    --bg-card: #111C44;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A3AED0;
+
+    --glass-bg: rgba(17, 28, 68, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-card {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Solid Dark Card (Horizon UI Style) */
+[data-theme="dark"] .solid-card {
+    background: #111C44 !important;
+    border-radius: 20px;
+    box-shadow: none;
+    border: none;
+    color: white;
+}
+
+[data-theme="dark"] .solid-card .icon-box {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    /* Circular as per screenshot? Or Rounded Square? Screenshot looks rounded square but previous user code had circle. Let's make it rounded-3 */
+    border-radius: 15px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Dark Dropdown (Horizon UI Style) */
+[data-theme="dark"] .dropdown-menu {
+    background-color: #111C44;
+    border: none;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+[data-theme="dark"] .dropdown-header {
+    color: #A3AED0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding-bottom: 10px;
+    opacity: 0.8;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateX(5px);
+}
+
+[data-theme="dark"] .dropdown-item i {
+    font-size: 1.1rem;
+    width: 25px;
+    display: inline-block;
+}
+
+/* Specific Badge overrides for Dropdown Trigger to match screenshot dark look if needed */
+.dropdown-toggle::after {
+    margin-left: 0.5em;
+    vertical-align: 0.1em;
+}
+
+.icon-box:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* GLOBAL RESET & TYPOGRAPHY */
+body {
+    background-color: var(--bg-main) !important;
+    font-family: 'DM Sans', 'Outfit', sans-serif;
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Remove default Bootstrap overrides that conflic */
+a {
+    text-decoration: none;
+}
+
+/* ------------------------------------------------------------------
+   SIDEBAR IMPLEMENTATION
+   ------------------------------------------------------------------ */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    height: 96vh;
+    position: fixed;
+    top: 2vh;
+    left: 2vh;
+    background: var(--brand-primary);
+    /* Fallback */
+    background: var(--brand-gradient);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    z-index: 1050;
+    display: flex;
+    /* Critical for layout */
+    flex-direction: column;
+    /* Critical for stacking */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+.brand-section {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.brand-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: white;
+}
+
+/* Sidebar Links */
+.nav-link {
+    color: var(--text-sidebar-muted) !important;
+    font-weight: 500;
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.nav-link i {
+    width: 24px;
+    margin-right: 12px;
+    font-size: 1.1rem;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white !important;
+    transform: translateX(4px);
+}
+
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar Footer */
+/* Sidebar Footer */
+/* User Profile Glass Card */
+.sidebar-footer {
+    margin-top: auto;
+    /* Richer, darker glass to pop against the main gradient */
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s ease, background 0.2s;
+}
+
+.sidebar-footer:hover {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 100%);
+    transform: translateY(-2px);
+}
+
+.user-avatar-placeholder {
+    width: 42px;
+    height: 42px;
+    background: white;
+    color: var(--brand-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------
+   MAIN CONTENT AREA
+   ------------------------------------------------------------------ */
+main,
+.container,
+.container-fluid {
+    margin-left: var(--sidebar-width) !important;
+    width: calc(100% - var(--sidebar-width)) !important;
+    padding: 2.5rem 3rem;
+    max-width: 1600px !important;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+/* Fix for nested containers preventing double margin */
+.main-content .container-fluid {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* Reset Grid margins inside the fluid canvas */
+.row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+   CARDS
+   ------------------------------------------------------------------ */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    border: none;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 24px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+}
+
+.card-title {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* ------------------------------------------------------------------
+   COMPONENTS
+   ------------------------------------------------------------------ */
+.btn-primary {
+    background: var(--brand-primary);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 24px;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: #3311db;
+    box-shadow: 0 10px 20px rgba(67, 24, 255, 0.2);
+}
+
+.table thead th {
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #E9EDF7;
+    padding-bottom: 12px;
+    font-weight: 600;
+}
+
+.table td {
+    color: var(--text-primary);
+    vertical-align: middle;
+    border-bottom: 1px solid #E9EDF7;
+    padding: 16px 8px;
+    font-weight: 500;
+}
+
+/* Form Inputs */
+.form-control,
+.form-select,
+.input-group-text {
+    background: #F9F9FC;
+    border: 1px solid #A0AEC0;
+    /* High Contrast Border */
+    border-radius: 12px;
+    color: #1b254b !important;
+    padding: 12px 16px;
+}
+
+/* Fix Input Groups (Merged Look) */
+.input-group .input-group-text {
+    border-right: none !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    background-color: #F9F9FC;
+    /* Ensure match */
+    border-color: #A0AEC0;
+}
+
+.input-group .form-control {
+    border-left: none !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-color: #A0AEC0;
+}
+
+/* Fix Focus Separation */
+.input-group:focus-within .input-group-text,
+.input-group:focus-within .form-control {
+    border-color: var(--brand-primary);
+    box-shadow: none;
+    /* Remove default to prevent ring overlap clash if desired, or relying on group focus */
+}
+
+/* Re-add shadow only to the relevant parts so it looks unified, or simpler: just color */
+.input-group:focus-within .input-group-text {
+    border-right: none !important;
+}
+
+.input-group .form-control:focus {
+    z-index: 3;
+    box-shadow: none;
+    /* simplifies the focus loop for now to avoid the 'cut' look */
+    border-color: var(--brand-primary);
+}
+
+.form-control::placeholder {
+    color: #718096 !important;
+    /* Darker Placeholder */
+    opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #FFFFFF;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1);
+    color: #1b254b !important;
+}
+
+/* Custom Scrollbar for Sidebar */
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ------------------------------------------------------------------
+   MOBILE RESPONSIVENESS
+   ------------------------------------------------------------------ */
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        border-radius: 0;
+        transition: left 0.3s ease-in-out;
+    }
+
+    .admin-sidebar.show {
+        left: 0;
+    }
+
+    main,
+    .container,
+    .container-fluid {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 1rem !important;
+        padding-top: 5rem !important;
+
+        /* Mobile styles maintained */
+    }
+}
+
+/* ------------------------------------------------------------------
+   DARK MODE OVERRIDES (Global)
+   ------------------------------------------------------------------ */
+[data-theme="dark"] .card,
+[data-theme="dark"] .stat-row,
+[data-theme="dark"] .sidebar-panel {
+    background: var(--bg-card) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .table {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .table thead th {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-secondary);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table th {
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+    background-color: transparent !important;
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: var(--brand-primary);
+    color: white !important;
+}
+
+/* Fix Placeholder in Dark Mode */
+[data-theme="dark"] .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="dark"] .modal-content {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: transparent;
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .text-muted {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-theme="dark"] .bg-light {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .shadow-sm {
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Dashboard Layout Fix */
+.main-content {
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+    padding-top: 1rem;
+}
+
+@media (max-width: 991.98px) {
+    .main-content {
+        margin-left: 0 !important;
+        padding-top: 80px;
+        /* Space for mobile navbar */
+    }
+}

@@ -1,0 +1,233 @@
+/* =================================================================
+   DARK THEME - LogisticPRO
+   Agrega data-theme="dark" al <html> para activar
+   ================================================================= */
+
+/* Tema Claro (por defecto) */
+:root {
+    /* Brand Colors */
+    --brand-primary: #4318FF;
+    --brand-secondary: #6AD2FF;
+    --brand-gradient: linear-gradient(180deg, #868CFF 0%, #4318FF 100%);
+
+    /* Layout Colors - LIGHT (High Contrast) */
+    --bg-main: #edf2f9;
+    /* Premium Gray-Blue */
+    --bg-card: #FFFFFF;
+    --bg-input: #FFFFFF;
+    /* High contrast input */
+    --bg-input-focus: #FFFFFF;
+
+    /* Text Colors - LIGHT (High Readability) */
+    --text-primary: #1B2559;
+    /* Deepest Navy */
+    --text-secondary: #5E6D99;
+    /* Readable Slate */
+    --text-muted: #8F9BBA;
+    --text-sidebar: #FFFFFF;
+    --text-sidebar-muted: rgba(255, 255, 255, 0.85);
+
+    /* Borders & Shadows - LIGHT */
+    --border-color: #D9E1F2;
+    /* Crisper borders */
+    --shadow-card: 0px 4px 24px rgba(0, 0, 0, 0.06);
+    /* Clean, defined shadow */
+    --glass-border: rgba(255, 255, 255, 0.2);
+
+    /* Table - LIGHT */
+    --table-header-bg: #F7F9FC;
+    --table-row-hover: #F1F4F9;
+    --table-border: #E0E5F2;
+
+    /* Dimensions */
+    --sidebar-width: 290px;
+    --border-radius: 16px;
+    /* Slightly tighter radius */
+}
+
+/* Tema Oscuro */
+[data-theme="dark"] {
+    /* Layout Colors - DARK */
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-input: #334155;
+    --bg-input-focus: #475569;
+
+    /* Text Colors - DARK */
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* Borders & Shadows - DARK */
+    --border-color: #334155;
+    --shadow-card: 0px 18px 40px rgba(0, 0, 0, 0.3);
+    --glass-border: rgba(255, 255, 255, 0.05);
+
+    /* Table - DARK */
+    --table-header-bg: #1e293b;
+    --table-row-hover: #334155;
+    --table-border: #334155;
+}
+
+/* ================= COMPONENTES TEMA OSCURO ================= */
+
+/* Body */
+[data-theme="dark"] body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Cards */
+[data-theme="dark"] .card {
+    background: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .card-header {
+    background: var(--bg-card) !important;
+    border-bottom-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .card-body,
+[data-theme="dark"] .card-footer {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Tablas */
+[data-theme="dark"] .table {
+    --bs-table-color: var(--text-primary);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--table-border);
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .table thead th {
+    background-color: var(--table-header-bg) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--table-border) !important;
+}
+
+[data-theme="dark"] .table td {
+    color: var(--text-primary) !important;
+    border-color: var(--table-border) !important;
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover {
+    background-color: var(--table-row-hover) !important;
+}
+
+[data-theme="dark"] .table-light {
+    --bs-table-bg: var(--bg-card) !important;
+}
+
+/* Formularios */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: var(--bg-input) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: var(--bg-input-focus) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--brand-primary) !important;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .form-label {
+    color: var(--text-primary) !important;
+}
+
+/* Inputs especiales */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    color: var(--text-primary) !important;
+}
+
+/* List Groups */
+[data-theme="dark"] .list-group-item {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Alerts */
+[data-theme="dark"] .alert {
+    border-color: var(--border-color) !important;
+}
+
+/* Badges */
+[data-theme="dark"] .badge.bg-light {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Dropdowns */
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: var(--table-row-hover) !important;
+}
+
+/* Modals */
+[data-theme="dark"] .modal-content {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+    border-color: var(--border-color) !important;
+}
+
+/* Headings */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: var(--text-primary) !important;
+}
+
+/* Text utilities */
+[data-theme="dark"] .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .text-dark {
+    color: var(--text-primary) !important;
+}
+
+/* Borders */
+[data-theme="dark"] .border {
+    border-color: var(--border-color) !important;
+}
+
+/* Code blocks */
+[data-theme="dark"] code {
+    background-color: var(--bg-input) !important;
+    color: #f472b6 !important;
+}
+
+/* ================= TOGGLE BUTTON ================= */
+/* Deprecated: Floating button removed. 
+   Theme toggle is now handled via inline button in Sidebar Footer.
+   See sidebar-footer styles in modern.css */

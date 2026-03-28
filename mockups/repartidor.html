@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repartidor Dashboard - Propuesta</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/modern.css" rel="stylesheet">
+    <style>
+        /* Specific overrides for mockups if needed, though modern.css should handle most */
+        .mobile-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--bg-main);
+            min-height: 100vh;
+            border-left: 1px solid #eee;
+            border-right: 1px solid #eee;
+        }
+        .stat-card-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            gap: 15px;
+            scrollbar-width: none;
+        }
+        .stat-card {
+            min-width: 140px;
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(67, 24, 255, 0.1);
+            color: var(--brand-primary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .route-card {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 20px;
+        }
+        .map-placeholder {
+            height: 150px;
+            background: #e9ecef url('https://maps.googleapis.com/maps/api/staticmap?center=40.714728,-73.998672&zoom=14&size=400x150&sensor=false&key=YOUR_API_KEY') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        .scan-fab {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-gradient);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 25px rgba(67, 24, 255, 0.4);
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container p-3">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 pt-2">
+        <div>
+            <h5 class="text-muted small mb-0">Bienvenido de nuevo,</h5>
+            <h2 class="fw-bold text-dark">Juan Pérez</h2>
+        </div>
+        <img src="https://ui-avatars.com/api/?name=Juan+Perez&background=4318FF&color=fff" class="rounded-circle shadow-sm" width="50" height="50">
+    </div>
+
+    <!-- Stats Scroll -->
+    <div class="stat-card-scroll mb-4">
+        <div class="stat-card">
+            <div class="icon-box"><i class="fas fa-box"></i></div>
+            <h3 class="fw-bold mb-0">12</h3>
+            <span class="text-muted small">Entregas Hoy</span>
+        </div>
+        <div class="stat-card">
+            <div class="icon-box" style="background: rgba(255, 181, 71, 0.1); color: #FFB547;"><i class="fas fa-clock"></i></div>
+            <h3 class="fw-bold mb-0">8</h3>
+            <span class="text-muted small">Pendientes</span>
+        </div>
+        <div class="stat-card">
+            <div class="icon-box" style="background: rgba(5, 205, 153, 0.1); color: #05CD99;"><i class="fas fa-check-circle"></i></div>
+            <h3 class="fw-bold mb-0">4</h3>
+            <span class="text-muted small">Completadas</span>
+        </div>
+    </div>
+
+    <!-- Active Route -->
+    <h5 class="fw-bold mb-3">Ruta Activa</h5>
+    <div class="route-card">
+        <div class="map-placeholder">
+            <span class="badge bg-white text-dark shadow-sm px-3 py-2"><i class="fas fa-map-marker-alt text-danger me-2"></i>Vista de Mapa</span>
+        </div>
+        <div class="p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill">En Camino</span>
+                <span class="text-muted small"><i class="fas fa-route me-1"></i> 2.4 km</span>
+            </div>
+            <h4 class="fw-bold mb-1">Av. Reforma 123, Zona 9</h4>
+            <p class="text-muted mb-3">Edificio Torre 1, Oficina 405</p>
+            
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary flex-grow-1 py-2">Ver Detalles</button>
+                <button class="btn btn-light text-primary px-3"><i class="fas fa-phone"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity List -->
+    <h5 class="fw-bold mt-4 mb-3">Próximas Entregas</h5>
+    <div class="card p-3 border-0 shadow-sm mb-2 rounded-3">
+        <div class="d-flex align-items-center">
+            <div class="rounded-3 bg-light p-2 me-3 text-secondary"><i class="fas fa-box fa-lg"></i></div>
+            <div>
+                <h6 class="fw-bold mb-0">Paquete #8832</h6>
+                <small class="text-muted">Calle Real 45, Mixco</small>
+            </div>
+            <div class="ms-auto text-end">
+                <small class="d-block text-muted">10:30 AM</small>
+            </div>
+        </div>
+    </div>
+    <div class="card p-3 border-0 shadow-sm mb-5 rounded-3">
+        <div class="d-flex align-items-center">
+            <div class="rounded-3 bg-light p-2 me-3 text-secondary"><i class="fas fa-box fa-lg"></i></div>
+            <div>
+                <h6 class="fw-bold mb-0">Paquete #9941</h6>
+                <small class="text-muted">Blvd. Los Próceres 10-10</small>
+            </div>
+            <div class="ms-auto text-end">
+                <small class="d-block text-muted">11:15 AM</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Floating Action Button -->
+<button class="scan-fab">
+    <i class="fas fa-qrcode"></i>
+</button>
+
+</body>
+</html>
